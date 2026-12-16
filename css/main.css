@@ -1,0 +1,1457 @@
+@charset "utf-8";
+
+:root{
+  --main-font : "orbitron", serif;
+  --sub-font : "gmarketsans", sans-serif;
+  --main-color : #0204A7;
+  --sub-color : #E7E7E7;
+  --font-color : #2B2B2B;
+}
+
+/* 공통 */
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+  font-family: var(--main-font);
+  font-size: 2rem;
+  line-height: 1.5;
+  color: var(--font-color);
+}
+
+#wrap{
+  min-width: 320px;
+}
+
+.inner{
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+@media (max-width:1300px){
+  .inner{
+    padding: 0 5%;
+  }
+}
+
+/* header */
+header{
+  padding: 50px 0 70px;
+  background-color: var(--sub-color);
+}
+
+header h3{
+  font-weight: 500;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 50px;
+}
+
+header h3::before{
+  content: "";
+  display: block;
+  flex: 1;
+  height: 1px;
+  background-color: var(--font-color);
+}
+
+header .hero-top{
+  width: 100%;
+  position: relative;
+  margin-bottom: 50px;
+}
+
+header .hero-top .file{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 왼쪽 별 */
+header .hero-top .right-star{
+  position: absolute;
+  top: 19%;
+  left: 6.5%;
+  width: 3.5%;
+  height: auto;
+  animation: star 2s infinite alternate;
+}
+
+/* 오른쪽 별 */
+header .hero-top .left-star{
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  width: 1.8%;
+  height: auto;
+  animation: star 1s infinite alternate;
+}
+
+/* 마우스 커서 */
+header .hero-top .click{
+  position: absolute;
+  top: 60%;
+  right: 12%;
+  width:10%;
+  height: auto;
+  animation: click 3s infinite alternate;
+}
+
+@keyframes star{
+  0%{transform: rotate(-20deg);}
+  100%{transform: rotate(30deg);}
+}
+
+@keyframes click{
+  0%{transform: rotate(-30deg);}
+  100%{transform: rotate(5deg);}
+}
+
+header .hero-nav{
+  position: relative;
+}
+
+header ul{
+  display: flex;
+  gap: 40px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--font-color);
+}
+
+header ul.fixed{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background: #fff;
+  padding: 20px max(32px, calc((100% - 1500px) / 2));
+  box-sizing: border-box;
+}
+
+
+header ul li a{
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+header ul li a{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header ul li a span{
+  height: 30px;
+}
+
+header ul li a span img{
+  display: block;
+}
+
+@media (max-width:1200px){
+  header{
+    padding: 30px 0 50px;
+  }
+
+  header h3{
+    margin-bottom: 40px;
+  }
+
+  header ul{
+    gap: 30px;
+  }
+
+  header ul li a{
+    font-size: 1.8rem;
+  }
+
+  header ul li a span{
+    width: 24px;
+    height: 24px;
+    object-fit: cover;
+  }
+
+  header ul li a span img{
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width:768px){
+  header h3{
+    font-size: 1.4rem;
+  }
+
+  header ul{
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  header ul.fixed{
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 16px;
+  }
+
+  header ul.fixed li a{
+    font-size: 1.4rem;
+  }
+
+  header ul li a{
+    font-size: 1.2rem;
+  }
+
+  header ul li a span{
+    width: 20px;
+    height: 20px;
+  }
+  
+}
+
+
+
+/* main */
+/* list */
+.list{
+  padding: 100px 0 150px;
+  background-color: var(--main-color);
+  color: #fff;
+}
+
+.list p{
+  font-size: 1.6rem;
+  font-weight: 500;
+  text-align: right;
+  margin-bottom: 110px;
+}
+
+.list .inner > ul{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 150px;
+}
+
+.list .inner > ul > li:nth-child(1){
+  font-size: 6rem;
+  font-weight: 900;
+  line-height: 60px;
+  width: 30%;
+}
+
+.list .inner > ul > li:nth-child(2){
+  width: calc((70% - 150px));
+}
+
+.list .inner > ul > li ul{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.list .inner > ul > li ul li{
+  padding: 20px 25px;
+  border: 1px solid #fff;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.list .inner > ul > li ul li a{
+  font-weight: 700;
+  font-size: 4.5rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+
+.list .inner > ul > li ul li a span.arrow{
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-left: 10px;
+}
+
+.list span.handle{
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+}
+
+.list span.handle.top{
+  top: 0;
+}
+
+.list span.handle.middle{
+  top: 50%;
+}
+
+.list span.handle.bottom{
+  top: 100%;
+}
+
+/* 양쪽 사각형 */
+.list span.handle::before, .list span.handle::after{
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #fff;
+  background-color: var(--main-color);
+  box-sizing: border-box;
+}
+
+.list span.handle::before{
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.list span.handle::after{
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+/* 위아래 중앙 사각형 */
+.list span.handle.top, .list span.handle.bottom{
+  background: var(--main-color);
+}
+
+.list span.handle.top, .list span.handle.bottom{
+  background: linear-gradient(var(--main-color),var(--main-color)) center / 10px 10px no-repeat;
+}
+
+.list .inner > ul > li ul li a::before, .list .inner > ul > li ul li a::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #fff;
+  background: var(--main-color);
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.list .inner > ul > li ul li a::before{
+  top: 0;
+}
+
+.list .inner > ul > li ul li a::after{
+  top: 100%;
+}
+
+.list .inner > ul > li ul li:hover{
+  background: rgba(225, 225, 225, 0.15);
+}
+
+@media (max-width:1200px){
+  .list{
+    padding: 50px 0;
+  }
+
+  .list p{
+    font-size: 1.2rem;
+    margin-bottom: 70px;
+  }
+
+  .list .inner > ul{
+    gap: 35px;
+  }
+
+  .list .inner > ul > li:nth-child(1){
+    font-size: 30px;
+    line-height: 30px;
+  }
+
+  .list .inner > ul > li ul{
+    gap: 0;
+  }
+
+  .list .inner > ul > li ul li{
+    padding: 10px 15px;
+    margin: 0 20px 30px 0;
+  }
+
+  .list .inner > ul > li ul li a{
+    font-size: 2.4rem;
+  }
+
+  .list .inner > ul > li ul li a span.arrow{
+    width: 30px;
+    height: 30px;
+  }
+
+  .list .inner > ul > li ul li a span.arrow img{
+    width: 100%;
+    height: 100%;
+  }
+
+}
+
+@media (max-width:768px){
+  .list{
+    padding: 50px 0 100px;
+  }
+  .list p{
+    font-size: 1rem;
+    margin-bottom: 50px;
+  }
+
+  .list .inner > ul{
+    gap: 30px;
+  }
+
+  .list .inner > ul > li:nth-child(1){
+    font-size: 2rem;
+    width: 100%;
+    text-align: center;
+    line-height: 22px;
+  }
+
+  .list .inner > ul > li:nth-child(2){
+    width: 100%;
+  }
+
+  .list .inner > ul > li ul{
+    gap: 20px;
+  }
+
+  .list .inner > ul > li ul li{
+    padding: 10px 15px;
+    margin: 0;
+  }
+
+  .list .inner > ul > li ul li a{
+    font-size: 1.6rem;
+  }
+
+  .list .inner > ul > li ul li a span.arrow{
+    width: 24px;
+    height: 24px;
+  }
+
+  .list span.handle::before, .list span.handle::after{
+    width: 8px;
+    height: 8px;
+  }
+
+  .list .inner > ul > li ul li a::before, .list .inner > ul > li ul li a::after{
+    width: 8px;
+    height: 8px;
+  }
+
+}
+
+/* profle */
+.profle{
+  margin-top: 150px;
+  margin-bottom: 150px;
+}
+
+.profle h2{
+  font-size: 5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.profle .profle-all{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-left: 10%;
+  gap: 8%;
+}
+
+.profle .profle-left{
+  width: 21%;
+  flex-shrink: 0;
+}
+
+.profle .profle-left .image{
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.profle .profle-left .image img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.profle .profle-left .information strong{
+  font-family: var(--sub-font);
+  font-size: 2.4rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.profle .profle-left .information strong span{
+  font-family: var(--main-font);
+}
+
+.profle .profle-left .information p{
+  font-weight: 500;
+  margin-bottom: 50px;
+}
+
+.profle .profle-left .information dl{
+  font-family: var(--sub-font);
+  font-size: 1.6rem;
+  overflow-wrap: anywhere;
+}
+
+.profle .profle-right{
+  flex: 1;
+  min-width: 0;
+}
+
+.profle .profle-right h4{
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: var(--main-color);
+  margin-bottom: 19px;
+}
+
+.profle .profle-right .me p{
+  font-family: var(--sub-font);
+  font-weight: 300;
+  margin-bottom: 40px;
+  font-size: 1.9rem;
+}
+
+.profle .profle-right .me p span{
+  font-weight: 500;
+}
+
+.profle .profle-right .education{
+  display: flex;
+  gap: 50px;
+  margin-bottom: 20px;
+}
+
+.profle .profle-right .education .date{
+  font-weight: 500;
+}
+
+.profle .profle-right .education ul li{
+  margin-bottom: 20px;
+}
+
+.profle .profle-right .education .txt{
+  font-family: var(--sub-font);
+  font-weight: 500;
+}
+
+.profle .profle-right .skills{
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+}
+
+.profle .profle-right .skills .skill-front{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  background: var(--sub-color);
+  border-radius: 16px;
+  width: 220px;
+  height: 220px;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+}
+
+.profle .profle-right .skills .skill-front > img{
+  display: block;
+  width: 25%;
+  height: auto;
+}
+
+.profle .profle-right .skills .skill-front p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.profle .profle-right .skills .skill-front p span{
+  width: 24px;
+  height: 24px;
+}
+
+.profle .profle-right .skills .skill-back{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 20px;
+  border-radius: 16px;
+  width: 220px;
+  height: 220px;
+  color: #fff;
+}
+
+
+.profle .profle-right .skills .skill-back.figma{
+  background: url(../imges/figma_back.png) no-repeat center / cover;
+}
+.profle .profle-right .skills .skill-back.illustrator{
+  background: url(../imges/illustrator_back.png) no-repeat center / cover;
+}
+.profle .profle-right .skills .skill-back.photoshop{
+  background: url(../imges/photoshop_back.png) no-repeat center / cover;
+}
+.profle .profle-right .skills .skill-back.html01{
+  background: url(../imges/html_back.png) no-repeat center / cover;
+}
+.profle .profle-right .skills .skill-back.css{
+  background: url(../imges/css_back.png) no-repeat center / cover;
+}
+.profle .profle-right .skills .skill-back.js{
+  background: url(../imges/js_back.png) no-repeat center / cover;
+}
+.profle .profle-right .skills .skill-back.github{
+  background: url(../imges/github_back.png) no-repeat center / cover;
+}
+.profle .profle-right .skills .skill-back.rhino{
+  background: url(../imges/rhino_back.png) no-repeat center / cover;
+}
+
+.profle .profle-right .skills .skill-back strong{
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.profle .profle-right .skills .skill-back ol li{
+  font-family: var(--sub-font);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.profle .profle-right .skills .skill-back .skill-bar span{
+  display: inline-block;
+  width: 100%;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  position: relative;
+}
+
+.profle .profle-right .skills .skill-back .skill-bar span::after{
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #fff;
+  border-radius: 20px;
+  height: 5px;
+}
+
+.profle .profle-right .skills .skill-back.figma .skill-bar span::after{
+  width: 100%;
+}
+.profle .profle-right .skills .skill-back.illustrator .skill-bar span::after, .profle .profle-right .skills .skill-back.photoshop .skill-bar span::after{
+  width: 90%;
+}
+.profle .profle-right .skills .skill-back.html01 .skill-bar span::after, .profle .profle-right .skills .skill-back.css .skill-bar span::after, .profle .profle-right .skills .skill-back.js .skill-bar span::after{
+  width: 70%;
+}
+.profle .profle-right .skills .skill-back.github .skill-bar span::after{
+  width: 50%;
+}
+.profle .profle-right .skills .skill-back.rhino .skill-bar span::after{
+  width: 20%;
+}
+
+/* 카드 회전 기준 설정 */
+.profle .profle-right .skills .swiper-slide {
+  position: relative;
+  perspective: 1000px;
+}
+
+/* 앞면과 뒷면 공통 설정 */
+.profle .profle-right .skills .skill-front,
+.profle .profle-right .skills .skill-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.6s ease;
+}
+
+/* 앞면 기본 상태 */
+.profle .profle-right .skills .skill-front {
+  transform: rotateY(0deg);
+}
+
+/* 뒷면 기본 상태 */
+.profle .profle-right .skills .skill-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  transform: rotateY(180deg);
+}
+
+/* 마우스 오버 시 앞면 회전 */
+.profle .profle-right .skills .swiper-slide:hover .skill-front {
+  transform: rotateY(-180deg);
+}
+
+/* 마우스 오버 시 뒷면 회전 */
+.profle .profle-right .skills .swiper-slide:hover .skill-back {
+  transform: rotateY(0deg);
+}
+
+#profle {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width:1200px){
+  .profle{
+    margin-top: 100px;
+    margin-bottom: 100px;
+  }
+
+  .profle h2{
+    font-size: 3rem;
+  }
+
+  .profle .profle-all{
+    padding-left: 5%;
+    gap: 30px;
+  }
+  
+  .profle .profle-left .information strong{
+    font-size: 2rem;
+  }
+
+  .profle .profle-left .information p{
+    font-size: 1.8rem;
+  }
+
+  .profle .profle-left .information dl{
+    font-size: 1.4rem;
+  }
+
+  .profle .profle-right h4{
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .profle .profle-right .me{
+    padding-right: 5%;
+  }
+
+  .profle .profle-right .me p{
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+  }
+
+  .profle .profle-right .education{
+    gap: 25px;
+    margin-bottom: 20px;
+    padding-right: 5%;
+  }
+
+  .profle .profle-right .education ul li{
+    margin-bottom: 10px;
+    font-size: 1.6rem;
+  }
+
+  .profle .profle-right .skills .skill-front{
+    width: 185px;
+    height: 185px;
+  }
+
+  .profle .profle-right .skills .skill-front > img{
+    width: 20%;
+  }
+
+  .profle .profle-right .skills .skill-back{
+    width: 185px;
+    height: 185px;
+  }
+
+  .profle .profle-right .skills .skill-back ol li{
+    margin-bottom: 0;
+  }
+
+  .profle .profle-right .skills .skill-back strong{
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width:768px){
+  .profle{
+    margin-top: 50px;
+    margin-bottom: 50px;
+  }
+
+  .profle h2{
+    font-size: 2.4rem;
+    margin-bottom: 30px;
+  }
+
+  .profle .profle-left{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .profle .profle-left .image img{
+    border-radius: 10px;
+  }
+
+  .profle .profle-left .information strong{
+    font-size: 1.6rem;
+  }
+
+  .profle .profle-left .information p{
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+  }
+
+  .profle .profle-left .information dl{
+    font-size: 1.1rem;
+  }
+
+  .profle .profle-righ{
+    width: 100%;
+  }
+
+  .profle .profle-left .image{
+    width: 36%;
+    margin-bottom: 0;
+  }
+
+  .profle .profle-right h4{
+    font-size: 1.8rem;
+  }
+
+  .profle .profle-right .me p{
+    font-size: 1.4rem;
+  }
+
+  .profle .profle-right .education{
+    gap: 20px;
+  }
+
+  .profle .profle-right .skills .skill-front p{
+    font-size: 1.4rem;
+  }
+
+  .profle .profle-right .education ul li{
+    font-size: 1.2rem;
+  }
+
+}
+
+/* project */
+.project h2{
+  font-size: 5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.project .project-tab{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 50px;
+}
+
+.project .project-tab li button{
+  display: block;
+  padding: 20px 30px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  font-family: var(--main-font);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #797979;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.project .project-tab li:hover button{
+  color: var(--main-color);
+}
+
+.project .project-tab li.active button{
+  background: #EBEAEB;
+  color: var(--main-color);
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.25);
+}
+
+.project .project-list{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: start;
+  column-gap: 20px;
+  row-gap: 50px;
+}
+
+.project .project-list > li{
+  min-width: 0;
+}
+
+/* 선택되지 않은 작업물 숨기기 */
+
+.project .project-list > li[hidden] {
+  display: none !important;
+}
+
+/* 현재 보이는 작업물 중 짝수 번째 단차 */
+
+.project .project-list > li:nth-child(even of :not([hidden])) {
+  margin-top: 100px;
+}
+
+.project .project-list .img{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 726 / 550;
+  overflow: visible;
+  border: 1px solid var(--main-color);
+}
+
+.project .project-list .img > img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project .project-list .pro-txt{
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.project .project-list .pro-txt span{
+  font-weight: 500;
+}
+
+.project .project-list .pro-txt strong{
+  font-family: var(--sub-font);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -3%;
+}
+
+.project .project-list .pro-txt p{
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.project .project-list .img .overlay{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  padding: 50px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  width: 100%;
+  height: 100%;
+}
+
+.project .project-list .img:hover .overlay, .project .project-list .img:focus-within .overlay{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project .project-list .overlay .info{
+  grid-row: 1;
+  grid-column: 1;
+  display: grid;
+  justify-self: start;
+  align-self: start;
+  gap: 10px;
+}
+
+.project .project-list .overlay .info li{
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sub-font);
+  font-weight: 500;
+}
+
+.project .project-list .overlay .btn{
+  position: static;
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: max-content;
+  gap: 10px;
+  width: auto;
+  height: auto;
+}
+
+.project .project-list .overlay .btn a{
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  font-family: var(--main-font);
+  font-weight: 500;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.project .project-list .overlay .btn span{
+  width: 24px;
+  height: 24px;
+}
+
+.project .project-list .overlay .btn a:hover,
+.project .project-list .overlay .btn a:focus-visible{
+  background: rgba(225, 225, 225, 0.2);
+}
+
+.project .project-list .img::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: 3;
+  pointer-events: none;
+
+  --handle: linear-gradient(#fff, #fff);
+  --border: linear-gradient(var(--main-color), var(--main-color));
+
+  background:
+    /* 흰색 사각형 */
+    var(--handle) left 1px top 1px,
+    var(--handle) center top 1px,
+    var(--handle) right 1px top 1px,
+
+    var(--handle) left 1px center,
+    var(--handle) right 1px center,
+
+    var(--handle) left 1px bottom 1px,
+    var(--handle) center bottom 1px,
+    var(--handle) right 1px bottom 1px,
+
+    /* 파란색 사각형 테두리 */
+    var(--border) left top,
+    var(--border) center top,
+    var(--border) right top,
+
+    var(--border) left center,
+    var(--border) right center,
+
+    var(--border) left bottom,
+    var(--border) center bottom,
+    var(--border) right bottom;
+
+  background-size:
+    10px 10px, 10px 10px, 10px 10px,
+    10px 10px, 10px 10px,
+    10px 10px, 10px 10px, 10px 10px,
+
+    12px 12px, 12px 12px, 12px 12px,
+    12px 12px, 12px 12px,
+    12px 12px, 12px 12px, 12px 12px;
+
+  background-repeat: no-repeat;
+}
+
+#project-tab {
+  scroll-margin-top: 200px;
+}
+
+@media (max-width:1200px){
+  .project h2{
+    font-size: 3rem;
+  }
+
+  .project .project-tab li button{
+    font-size: 2rem;
+    padding: 15px 20px;
+    border-radius: 12px;
+  }
+
+  .project .project-list{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 25px;
+  }
+
+  .project .project-list > li:nth-child(even of :not([hidden])) {
+    margin-top: 50px;
+  }
+
+  .project .project-list .pro-txt  span{
+    font-size: 1.6rem;
+  }
+
+  .project .project-list .pro-txt  strong{
+    font-size: 2rem;
+  }
+
+  .project .project-list .pro-txt  p{
+    font-size: 1.4rem;
+  }
+
+  .project .project-list .img .overlay{
+    padding: 25px;
+  }
+
+  .project .project-list .info li{
+    font-size: 1.2rem;
+  }
+
+  .project .project-list .info li img{
+    width: 14px;
+  }
+
+  .project .project-list .btn a {
+    font-size: 1.2rem;
+    padding: 5px 5px;
+  }
+
+  .project .project-list .img::after {
+    inset: -5px;
+
+    background-size:
+      8px 8px, 8px 8px, 8px 8px,
+      8px 8px, 8px 8px,
+      8px 8px, 8px 8px, 8px 8px,
+
+      10px 10px, 10px 10px, 10px 10px,
+      10px 10px, 10px 10px,
+      10px 10px, 10px 10px, 10px 10px;
+  }
+}
+
+@media (max-width:768px){
+  .project h2{
+    font-size: 2.4rem;
+    margin-bottom: 30px;
+  }
+
+  .project .project-tab{
+    gap: 5px;
+  }
+
+  .project .project-tab li button{
+    font-size: 1.2rem;
+    padding: 10px;
+    white-space: nowrap;
+  }
+
+  .project .project-list{
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 50px;
+  }
+
+  .project .project-list > li:nth-child(even of :not([hidden])) {
+    margin-top: 0;
+  }
+
+  .project .project-list .img .overlay{
+    padding: 20px;
+  }
+
+  .project .project-list .img::after {
+    inset: -4px;
+
+    background-size:
+      6px 6px, 6px 6px, 6px 6px,
+      6px 6px, 6px 6px,
+      6px 6px, 6px 6px, 6px 6px,
+
+      8px 8px, 8px 8px, 8px 8px,
+      8px 8px, 8px 8px,
+      8px 8px, 8px 8px, 8px 8px;
+  }
+
+}
+
+/* footer - contact */
+.contact{
+  position: relative;
+  margin-top: 200px;
+  padding: 100px 0;
+  background-color: var(--main-color);
+  border-radius: 50px 50px 0 0;
+  color: #fff;
+}
+
+.contact .contact-tab{
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 20%;
+  width: 380px;
+  aspect-ratio: 380 / 61;
+  background: url(../imges/footer_file_top.png) no-repeat center / contain;
+  display: grid;
+  place-items: center;
+}
+
+.contact .contact-tab span{
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 20px;
+  font-weight: 600;
+  color: var(--font-color);
+  transform: translateY(20%);
+}
+
+.contact .contact-tab span::after{
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid var(--font-color);
+}
+
+.contact .contact-top ul{
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+
+.contact .contact-txt{
+  padding-bottom: 50px;
+  border-bottom: 1px solid #fff;
+}
+
+.contact .contact-txt h2{
+  font-size: 6rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.contact .contact-txt strong{
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.contact .contact-txt p{
+  font-family: var(--sub-font);
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.contact .contact-info{
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 100px;
+  margin: 50px 0;
+}
+
+.contact .contact-info a{
+  display: block;
+  color: #fff;
+}
+
+.contact .contact-info a strong{
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+.contact .contact-info a p{
+  font-family: var(--sub-font);
+  margin-top: 10px;
+}
+
+.contact .contact-info strong span{
+  transition: transform 0.3s;
+}
+
+.contact .contact-info a:hover strong span{
+  transform: translate(4px, -4px);
+}
+
+.contact .contact-info a:hover p{
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.contact .contact-bottom p{
+  font-size: 1.6rem;
+  font-weight: 300;
+}
+
+/* go-top */
+.go-top{
+  position: fixed;
+  right: 50px;
+  bottom: 50px;
+  z-index: 999;
+  width: 100px;
+  aspect-ratio: 100 / 118;
+  background: url(../imges/go_top_star.png) no-repeat center / contain;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 500;
+  transition: transform 0.5s;
+}
+
+.go-top:hover{
+  transform: translateY(-10px);
+}
+
+@media (max-width:1200px){
+  .contact{
+    margin-top: 150px;
+    padding: 50px 0;
+    border-radius: 25px 25px 0 0;
+  }
+
+  .contact .contact-tab span{
+    font-size: 1.6rem;
+  }
+
+  .contact .contact-tab span::after{
+    border-top-width: 7px;
+    border-bottom-width: 7px;
+    border-left-width: 11px;
+  }
+
+  .contact .contact-top ul{
+    font-size: 1.2rem;
+  }
+
+  .contact .contact-txt{
+    padding-bottom: 25px;
+  }
+
+  .contact .contact-txt h2{
+    font-size: 3rem;
+  }
+
+  .contact .contact-txt strong{
+    font-size: 1.6rem;
+  }
+
+  .contact .contact-txt p{
+    font-size: 1.6rem;
+  }
+
+  .contact .contact-info{
+    margin: 25px 0 50px;
+  }
+
+  .contact .contact-info strong{
+    font-size: 1.4rem;
+  }
+
+  .contact .contact-info p{
+    font-size: 1.6rem;
+  }
+
+  .contact .contact-bottom p{
+    font-size: 1.2rem;
+  }
+
+  .go-top{
+    right: 30px;
+    bottom: 30px;
+    width: 90px;
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width:768px){
+  .contact{
+    margin-top: 100px;
+  }
+
+  .contact .contact-tab{
+    left: 12%;
+    width: 54%;
+    max-width: 260px;
+  }
+
+  .contact .contact-tab span::after {
+    border-top-width: 6px;
+    border-bottom-width: 6px;
+    border-left-width: 10px;
+  }
+
+  .contact .contact-txt h2{
+    font-size: 2.4rem;
+  }
+
+  .contact .contact-txt strong{
+    font-size: 1.4rem;
+  }
+
+  .contact .contact-txt p{
+    font-size: 1.3rem;
+  }
+
+  .contact .contact-info{
+    grid-template-columns: minmax(0, 1fr);
+    row-gap:25px;
+    margin-top: 25px;
+  }
+
+  .contact .contact-info strong{
+    font-size: 1.4rem;
+  }
+
+  .contact .contact-info p{
+    font-size: 1.6rem;
+  }
+
+  .contact .contact-bottom p{
+    font-size: 1.2rem;
+  }
+
+  .go-top{
+    right: 20px;
+    bottom: 20px;
+    width: 70px;
+    font-size: 1.4rem;
+  }
+}
